@@ -608,11 +608,7 @@ proc disable_sshd {} {
 
 
 proc create_pidfile {} {
-	if {[catch {set file "/var/run/pigui/upgrader.pid"} result]} {
-
-		puts "unable to create pidfile $file ($result); is another piaware instance running?"
-		exit 2
-	}
+	set file "/var/run/pigui/upgrader.pid"
 	puts "after set file"
 	if {$file == ""} {
 		return

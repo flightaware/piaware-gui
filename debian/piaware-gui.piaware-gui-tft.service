@@ -12,6 +12,8 @@ ExecStart=/usr/bin/piaware-gui-launcher tft
 Type=simple
 Restart=always
 RestartSec=30
+RuntimeDirectory=pigui
+
 
 [Install]
 WantedBy=default.target
