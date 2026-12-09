@@ -718,22 +718,27 @@ proc button_updatePiAware {} {
 			puts "After set upgraderPidfile has run"
 		}
         if {[catch { 
-            ::fa_sudo::exec_as -root -- /usr/lib/piaware/helpers/run-apt-get update 
+            ::fa_sudo::exec_as -root -- /usr/lib/piaware/helpers/run-apt-get update
             puts "After Update"
         } result]} { 
-          # Only a warning? Log it and continue 
-             puts "Command returned: $result" 
-        }   
+             # Only a warning? Log it and continue 
+             puts "Failed - Command returned: $result" 
+        } else {
+             puts "Succecs - Command returned: "
+             puts $result
+        }
+
+
+
         if {[catch { 
-            ::fa_sudo::exec_as -root -- /usr/lib/piaware/helpers/run-apt-get upgrade-all 
+            ::fa_sudo::exec_as -root -- /usr/lib/piaware/helpers/run-apt-get upgrade-all
             puts "After Upgrade All"
-        } result]} { 
+        } result]} {
           # Only a warning? Log it and continue 
              puts "Command returned: $result" 
-        }   
-        
-        puts "About to Shutdown"
-        ::fa_sudo::exec_as -root -- /sbin/shutdown -r now
+        } else {
+             puts "Success - $result"
+        }
 
     }
     destroy .updatePiAware

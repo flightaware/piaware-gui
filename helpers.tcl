@@ -607,21 +607,6 @@ proc disable_sshd {} {
 }
 
 
-proc create_pidfile {} {
-	set file "/var/run/pigui/upgrader.pid"
-	puts "after set file"
-	if {$file == ""} {
-		return
-	}
-	
-
-	if {[catch {create_named_pidfile $file} result]} {
-		puts "unable to create pidfile $file ($result); is another piaware instance running?"
-		exit 2
-	}
-}
-
-
 proc create_named_pidfile {path} {
 	puts "creating pidfile $path"
 
@@ -645,12 +630,6 @@ proc create_named_pidfile {path} {
 		}
 	}
 }
-
-
-#
-# create_pidfile - create a pidfile for this process if possible if so
-#   configured
-#
 
 
 # vim: set ts=4 sw=4 sts=4 noet :
