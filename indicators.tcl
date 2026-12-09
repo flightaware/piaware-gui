@@ -730,15 +730,15 @@ proc button_updatePiAware {} {
 
 
 
-        if {[catch { 
+#        if {[catch { 
             ::fa_sudo::exec_as -root -- /usr/lib/piaware/helpers/run-apt-get upgrade-all
             puts "After Upgrade All"
-        } result]} {
-          # Only a warning? Log it and continue 
-             puts "Command returned: $result" 
-        } else {
-             puts "Success - $result"
-        }
+#        } result]} {
+#          # Only a warning? Log it and continue 
+#             puts "Command returned: $result" 
+#        } else {
+#             puts "Success - $result"
+#        }
 
     }
     destroy .updatePiAware
