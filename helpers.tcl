@@ -606,4 +606,30 @@ proc disable_sshd {} {
 	::fa_sudo::exec_as -root -- pkill --signal HUP sshd
 }
 
+
+proc create_named_pidfile {path} {
+	puts "creating pidfile $path"
+
+	set f [open $path "a+"]
+	set ok 0
+	try {
+		if {![flock -write -nowait $f]} {
+			error "$path is locked by another process"
+		}
+
+		chan seek $f 0 start
+		chan truncate $f 0
+		puts $f [pid]
+		flush $f
+
+		set ::pidfiles($path) $f
+		set ok 1
+	} finally {
+		if {!$ok} {
+			catch {close $f}
+		}
+	}
+}
+
+
 # vim: set ts=4 sw=4 sts=4 noet :
